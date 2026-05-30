@@ -1,0 +1,521 @@
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：index.html
+3、功能：项目的入口 HTML 文件，定义页面的基本结构，并挂载 Vue 应用的根 DOM 节点。
+4、代码（关键变量、函数需附简单的注释）：
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      var coverSupport = 'CSS' in window && typeof CSS.supports === 'function' && (CSS.supports('top: env(a)') ||
+        CSS.supports('top: constant(a)'))
+      document.write(
+        '<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0' +
+        (coverSupport ? ', viewport-fit=cover' : '') + '" />')
+    </script>
+    <title></title>
+    <!--preload-links-->
+    <!--app-context-->
+  </head>
+  <body>
+    <div id="app"><!--app-html--></div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
+
+
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\App.vue
+3、功能：大屏前端应用的根组件，负责作为基础布局容器并渲染主要的工作状态视图。
+4、代码（关键变量、函数需附简单的注释）：
+<script>
+	export default {
+		onLaunch: function() {
+			console.log('App Launch')
+		},
+		onShow: function() {
+			console.log('App Show')
+		},
+		onHide: function() {
+			console.log('App Hide')
+		}
+	}
+</script>
+
+<style>
+	/*每个页面公共css */
+</style>
+
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\main.js
+3、功能：Vue 应用的入口脚本文件，负责创建 Vue 实例、注册全局状态管理（Pinia），并将应用挂载到 DOM 上。
+4、代码（关键变量、函数需附简单的注释）：
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import './style.css'
+import App from './App.vue'
+
+// 创建 Vue 实例
+const app = createApp(App)
+// 注册 Pinia 状态管理库
+app.use(createPinia())
+// 将应用挂载到 index.html 中的 #app 节点
+app.mount('#app')
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\style.css
+3、功能：全局样式表，定义整个大屏系统的主题颜色（CSS 变量）、基础排版规范、响应式字体及背景纹理等。
+4、代码（关键变量、函数需附简单的注释）：
+/* 羽毛球教学系统 - 活力球场风 /
+:root {
+/ 定义全局的主题色和基础色 CSS 变量 */
+--bg-primary: #0b291d;
+--bg-secondary: #12422f;
+--bg-card: #081f15;
+--border-color: #1d6b4c;
+
+--text-primary: #ffffff;
+--text-secondary: #a7f3d0;   /* emerald-200/80 /
+--text-muted: #6ee7b7;       / emerald-300 */
+
+--accent-red: #ff6b6b;
+--accent-yellow: #ffd93d;
+--accent-green: #4ade80;
+
+/* 使用 clamp 函数定义响应式字体，根据屏幕宽度动态缩放 */
+--font-size-xs: clamp(0.75rem, 1vw, 13px);
+--font-size-sm: clamp(0.875rem, 1.3vw, 16px);
+--font-size-base: clamp(1rem, 1.5vw, 20px);
+--font-size-lg: clamp(1.125rem, 1.8vw, 24px);
+--font-size-xl: clamp(1.5rem, 2.4vw, 36px);
+--font-size-2xl: clamp(2rem, 3.2vw, 48px);
+
+--gap-sm: clamp(6px, 0.6vw, 12px);
+--gap-md: clamp(10px, 1vw, 18px);
+--gap-lg: clamp(14px, 1.4vw, 24px);
+
+--radius-sm: 8px;
+--radius-md: 16px;
+--radius-lg: 24px;
+}
+
+/* 全局重置盒模型 */
+
+{ margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+background: var(--bg-primary);
+color: var(--text-primary);
+min-height: 100vh;
+overflow: hidden;
+-webkit-font-smoothing: antialiased;
+/* 球场网格纹理，使用线性渐变绘制背景网格 */
+background-image:
+linear-gradient(0deg, transparent 24%, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.03) 26%, transparent 27%,
+transparent 74%, rgba(255,255,255,0.03) 75%, rgba(255,255,255,0.03) 76%, transparent 77%),
+linear-gradient(90deg, transparent 24%, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.03) 26%, transparent 27%,
+transparent 74%, rgba(255,255,255,0.03) 75%, rgba(255,255,255,0.03) 76%, transparent 77%);
+background-size: 50px 50px;
+}
+
+#app {
+width: 100vw;
+height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\vite-env.d.ts
+3、功能：Vite 环境的 TypeScript 声明文件，定义环境变量（如 VITE_RELAY_WS）的类型以增强 IDE 提示。
+4、代码（关键变量、函数需附简单的注释）：
+/// 
+
+/* 声明用户自定义的环境变量类型，提供代码智能提示 */
+interface ImportMetaEnv {
+// WebSocket 中继服务器地址
+readonly VITE_RELAY_WS?: string
+}
+
+interface ImportMeta {
+readonly env: ImportMetaEnv
+}
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\api\session.ts
+3、功能：API 请求层文件，模拟获取大屏当前课堂的会话数据（后续可替换为真实的 axios 或 fetch 异步请求）。
+4、代码（关键变量、函数需附简单的注释）：
+/* API 层 - 后续替换为真实 fetch */
+import type { ClassSessionResponse } from '../types/api'
+import { courtAssignments } from '../mocks/courtAssignments'
+import { teachingPlan } from '../mocks/teachingPlan'
+import { currentTraining } from '../mocks/currentTraining'
+import { systemStatus } from '../mocks/systemStatus'
+
+/**
+
+获取课堂会话数据（场地分配、教学计划、系统状态等）
+
+目前使用 Mock 数据直接 Resolve
+*/
+export async function fetchClassSession(): Promise {
+// 模拟异步，后续改为: return fetch('/api/class-session').then(r => r.json())
+return Promise.resolve({
+courtAssignments,
+teachingPlan,
+currentTraining,
+systemStatus,
+})
+}
+
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\components\CurrentTraining.vue
+3、功能：大屏顶部栏组件，用于显示当前正在进行的教学项目、系统主标题以及网络与系统的运行状态。
+4、代码（关键变量、函数需附简单的注释）：
+
+<!-- 中：页面标题 -->
+<div class="section title-section">
+  <div class="page-title">北京邮电大学羽毛球课</div>
+</div>
+
+<!-- 右：系统状态 -->
+<div class="section status-section">
+  <div class="status-row">
+    <!-- Ping 动画红点/绿点装饰 -->
+    <span class="ping-wrap"><span class="ping"></span><span class="dot"></span></span>
+    <span class="sub-label">网络状态:</span>
+    <span class="status-ok">{{ networkLabel }}</span>
+  </div>
+  <div class="status-msg">
+    <!-- 截取了少许SVG及展示信息 -->
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-sm">
+      <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+      <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+      <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+      <line x1="12" y1="20" x2="12.01" y2="20"/>
+    </svg>
+    {{ systemMessage }}
+  </div>
+</div>
+
+
+============================================================
+
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\composables\useRelayDisplay.js
+3、功能：Vue 组合式函数（Composable），封装了大屏端自动连接和断开中继 WebSocket 的生命周期行为。
+4、代码（关键变量、函数需附简单的注释）：
+import { onMounted, onUnmounted } from 'vue'
+import { useRelaySessionStore } from '../stores/relaySession'
+
+/**
+
+大屏端：在挂载时连接中继（若已配置 VITE_RELAY_WS），卸载时断开。
+*/
+export function useRelayDisplay() {
+const relay = useRelaySessionStore()
+
+// 组件挂载后，若已配置连接地址，则建立 WS 连接
+onMounted(() => {
+if (relay.relayConfigured) relay.connect()
+})
+
+// 组件销毁前，关闭 WS 连接以避免内存或句柄泄漏
+onUnmounted(() => {
+if (relay.relayConfigured) relay.disconnect()
+})
+
+return relay
+}
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\mocks\courtAssignments.ts
+3、功能：静态模拟数据，提供用于大屏前端界面渲染与调试的场地号与学员分组映射关系。
+4、代码（关键变量、函数需附简单的注释）：
+import type { CourtAssignment } from '../types/api'
+
+// mock 出的 8 个场地及其分组情况数据列表
+export const courtAssignments: CourtAssignment[] = [
+{
+courtId: 1,
+groups: [
+{ groupName: '组A', students: ['张三'] },
+{ groupName: '组D', students: ['李四'] },
+],
+},
+// 略... 其它场地的 Mock 数据
+]
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\mocks\currentTraining.ts
+3、功能：静态模拟数据，供本地开发调试使用的固定训练环节状态数据（项目名称、要领、耗时）。
+4、代码（关键变量、函数需附简单的注释）：
+import type { CurrentTraining } from '../types/api'
+
+// 当前训练环节状态参数
+export const currentTraining: CurrentTraining = {
+currentItem: '高远球练习',
+keyPoints: '击球点要高，充分引拍',
+remainingSeconds: 4 * 60 + 30, // 剩余秒数：04:30
+elapsedSeconds: 15 * 60 + 30, // 已执行秒数：15:30
+}
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\mocks\systemStatus.ts
+3、功能：静态模拟数据，定义网络与系统的基础运行状态供本地开发测试。
+4、代码（关键变量、函数需附简单的注释）：
+import type { SystemStatus } from '../types/api'
+
+// 系统健康状况数据对象
+export const systemStatus: SystemStatus = {
+networkStatus: '正常', // 网络状况
+message: '系统运行正常', // 系统消息
+}
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\mocks\teachingPlan.ts
+3、功能：静态模拟数据，定义一套固定流程的教学计划数组，包含教学环节名称及其设定的分钟数。
+4、代码（关键变量、函数需附简单的注释）：
+import type { PlanItem } from '../types/api'
+
+// 当堂课计划包含的教学环节
+export const teachingPlan: PlanItem[] = [
+{ id: '1', name: '准备活动', durationMinutes: 10 },
+{ id: '2', name: '高远球练习', durationMinutes: 20 },
+{ id: '3', name: '步伐训练', durationMinutes: 15 },
+]
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\stores\relaySession.js
+3、功能：使用 Pinia 编写的全局状态管理 Store，主要处理与 WebSocket 中继服务器的通信及大屏同步远端控制状态。
+4、代码（关键变量、函数需附简单的注释）：
+import { defineStore } from 'pinia'
+import { ref, reactive, computed } from 'vue'
+
+// 初始化会话空状态，定义可响应的大屏组件需要同步的状态变量
+function emptySession() {
+return {
+plan: [],
+currentItemId: '',
+sessionElapsedSec: 0,
+blockRemainingSec: 0,
+paused: true,
+videoPlaying: false,
+overlaySkeleton: false,
+overlayError: false,
+networkOk: true,
+systemOk: true,
+}
+}
+
+let wsRef = /** @type {WebSocket | null} */ (null)
+
+// 导出全局唯一的 relaySession Store 仓库
+export const useRelaySessionStore = defineStore('relaySession', () => {
+const session = reactive(emptySession())
+
+/** * 将服务端发送的状态合并到当前的响应式对象中
+
+@param {unknown} s
+/
+function applyServerState(s) {
+if (!s || typeof s !== 'object') return
+const o = /* @type {Record<string, unknown>} / (s)
+if (Array.isArray(o.plan)) session.plan = /* @type {typeof session.plan} */ (o.plan)
+if (typeof o.currentItemId === 'string') session.currentItemId = o.currentItemId
+if (typeof o.sessionElapsedSec === 'number') session.sessionElapsedSec = o.sessionElapsedSec
+if (typeof o.blockRemainingSec === 'number') session.blockRemainingSec = o.blockRemainingSec
+if (typeof o.paused === 'boolean') session.paused = o.paused
+if (typeof o.videoPlaying === 'boolean') session.videoPlaying = o.videoPlaying
+if (typeof o.overlaySkeleton === 'boolean') session.overlaySkeleton = o.overlaySkeleton
+if (typeof o.overlayError === 'boolean') session.overlayError = o.overlayError
+if (typeof o.networkOk === 'boolean') session.networkOk = o.networkOk
+if (typeof o.systemOk === 'boolean') session.systemOk = o.systemOk
+}
+
+const connected = ref(false) // WS 连通标识
+const roomId = ref('')
+const token = ref('')
+const lastError = ref('')
+
+// 验证环境变量中是否有效配置了 ws 地址
+const relayConfigured = computed(() => {
+const u = import.meta.env.VITE_RELAY_WS
+return typeof u === 'string' && u.trim().length > 0
+})
+
+// 主动断开中继的 WebSocket 连接
+function disconnect() {
+if (wsRef) {
+try {
+wsRef.close()
+} catch {
+/* ignore */
+}
+wsRef = null
+}
+connected.value = false
+}
+
+// 启动与中继服务的 WebSocket 握手和数据监听流程
+function connect() {
+if (!relayConfigured.value) return
+const url = String(import.meta.env.VITE_RELAY_WS).trim()
+lastError.value = ''
+disconnect()
+
+const ws = new WebSocket(url) // 建立连接
+wsRef = ws
+
+// 连接成功后发送鉴权和角色声明消息
+ws.onopen = () => {
+  ws.send(JSON.stringify({ type: 'join', role: 'display' }))
+}
+
+// 监听各类控制端推送的消息指令
+ws.onmessage = (ev) => {
+  try {
+    const msg = JSON.parse(String(ev.data))
+    if (msg.type === 'joined') { // 登录加入房间成功
+      roomId.value = msg.roomId ?? ''
+      token.value = msg.token ?? ''
+      if (msg.state) applyServerState(msg.state)
+      connected.value = true
+      lastError.value = ''
+      return
+    }
+    if (msg.type === 'state' && msg.state) { // 接收并应用实时状态同步
+      applyServerState(msg.state)
+      return
+    }
+    if (msg.type === 'error') { // 错误报警抛出
+      lastError.value = msg.message || msg.code || '中继错误'
+    }
+  } catch {
+    lastError.value = '无效中继消息'
+  }
+}
+
+ws.onerror = () => {
+  if (!lastError.value) lastError.value = 'WebSocket 错误'
+}
+
+ws.onclose = () => {
+  connected.value = false
+  wsRef = null
+}
+
+
+}
+
+// 向外暴露必要的状态、计算属性和操作方法
+return {
+session,
+connected,
+roomId,
+token,
+lastError,
+relayConfigured,
+connect,
+disconnect,
+}
+})
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\types\api.ts
+3、功能：TypeScript 类型定义文件，用于规范接口请求返回的数据结构，提供类型保障及代码提示。
+4、代码（关键变量、函数需附简单的注释）：
+/* API 响应类型 - 后续替换为真实接口 */
+
+export interface CourtGroup {
+groupName: string
+students: string[]
+}
+
+// 场地学员分组映射实体类型
+export interface CourtAssignment {
+courtId: number
+groups: CourtGroup[]
+}
+
+// 单个教学计划环节实体类型
+export interface PlanItem {
+id: string
+name: string
+durationMinutes: number
+}
+
+// 当前训练环节状态信息实体类型
+export interface CurrentTraining {
+currentItem: string
+keyPoints: string
+remainingSeconds: number
+elapsedSeconds: number
+}
+
+export interface SystemStatus {
+networkStatus: '正常' | '异常'
+message?: string
+}
+
+// 后端 API 返回总的大屏所需状态视图整合类型
+export interface ClassSessionResponse {
+courtAssignments: CourtAssignment[]
+teachingPlan: PlanItem[]
+currentTraining: CurrentTraining
+systemStatus: SystemStatus
+}
+
+============================================================
+
+1、项目名称：《羽毛球智能教学系统》
+2、代码所属文件名：src\views\WorkingStatus.vue
+3、功能：大屏的主工作视图（布局容器），将系统顶部状态、左侧教学计划、主体教学视频及网络提示组装在一个页面中。
+4、代码（关键变量、函数需附简单的注释）：
+
+<!-- 顶部状态栏组件引入 -->
+<div class="top-bar">
+  <CurrentTraining />
+</div>
+
+<!-- 主体区域使用 CSS Grid 布局：左侧教学计划 + 右侧播放视频 -->
+<div class="main-content">
+  <div class="panel panel-left">
+    <TeachingPlan />
+  </div>
+  <div class="panel panel-video">
+    <TeachingVideo />
+  </div>
+</div>
+
+
+============================================================

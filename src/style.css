@@ -1,0 +1,55 @@
+/* 羽毛球教学系统 - 活力球场风 */
+:root {
+  --bg-primary: #0b291d;
+  --bg-secondary: #12422f;
+  --bg-card: #081f15;
+  --border-color: #1d6b4c;
+
+  --text-primary: #ffffff;
+  --text-secondary: #a7f3d0;   /* emerald-200/80 */
+  --text-muted: #6ee7b7;       /* emerald-300 */
+
+  --accent-red: #ff6b6b;
+  --accent-yellow: #ffd93d;
+  --accent-green: #4ade80;
+
+  --font-size-xs: clamp(0.75rem, 1vw, 13px);
+  --font-size-sm: clamp(0.875rem, 1.3vw, 16px);
+  --font-size-base: clamp(1rem, 1.5vw, 20px);
+  --font-size-lg: clamp(1.125rem, 1.8vw, 24px);
+  --font-size-xl: clamp(1.5rem, 2.4vw, 36px);
+  --font-size-2xl: clamp(2rem, 3.2vw, 48px);
+
+  --gap-sm: clamp(6px, 0.6vw, 12px);
+  --gap-md: clamp(10px, 1vw, 18px);
+  --gap-lg: clamp(14px, 1.4vw, 24px);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* 球场网格纹理 */
+  background-image:
+    linear-gradient(0deg, transparent 24%, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.03) 26%, transparent 27%,
+      transparent 74%, rgba(255,255,255,0.03) 75%, rgba(255,255,255,0.03) 76%, transparent 77%),
+    linear-gradient(90deg, transparent 24%, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.03) 26%, transparent 27%,
+      transparent 74%, rgba(255,255,255,0.03) 75%, rgba(255,255,255,0.03) 76%, transparent 77%);
+  background-size: 50px 50px;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
